@@ -1,0 +1,2676 @@
+
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>English Flow Studio — 英語学習コンパニオン</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* App Shell */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Desktop Top Tabs */
+    .nav-tabs {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover {
+      color: var(--primary);
+      background: rgba(79, 70, 229, 0.04);
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 96px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin: 4px 0 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      min-height: 40px;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .btn-teal:hover:not(:disabled) {
+      background: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-rose {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+      color: var(--rose);
+    }
+    .btn-rose:hover:not(:disabled) {
+      background: #ffe4e6;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      min-height: 34px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-indigo { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); }
+    .badge-slate { background: var(--bg); color: var(--text-muted); }
+
+    /* Form elements */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Day Selector & Weekly Strip */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .day-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .day-pill .day-char {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .day-pill .day-status {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+    .day-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+    }
+    .day-pill.selected .day-char,
+    .day-pill.selected .day-status {
+      color: #fff;
+    }
+    .day-pill.completed:not(.selected) {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+    .day-pill.completed:not(.selected) .day-status {
+      color: var(--emerald);
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 420px;
+    }
+    .mode-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-btn.active.busy {
+      color: var(--amber);
+    }
+
+    /* Task List */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.15s ease;
+    }
+    .task-item.done {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+    }
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .task-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin: 0 0 6px;
+    }
+    .task-item.done .task-title {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Big Timer Display */
+    .timer-display {
+      font-size: 48px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      text-align: center;
+      color: var(--text);
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+    .timer-display.lg {
+      font-size: 64px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    /* Recording Indicator */
+    .rec-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose);
+      background: var(--rose-soft);
+      border: 1px solid #fecdd3;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--rose);
+      animation: pulse 1.1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Round Cards */
+    .round-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .round-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .round-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .round-card.done {
+      border-color: #a7f3d0;
+      background: var(--emerald-soft);
+    }
+
+    /* Audio Timeline / A-B Repeat */
+    .timeline-wrap {
+      position: relative;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      margin: 12px 0 6px;
+    }
+    .timeline-ab-highlight {
+      position: absolute;
+      height: 8px;
+      background: rgba(13, 148, 136, 0.35);
+      border-radius: 999px;
+      pointer-events: none;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+    input[type="range"].timeline-slider {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      accent-color: var(--primary);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .speed-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .speed-pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .speed-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Stock Expression Cards */
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stock-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+    }
+    .stock-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .stock-en {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+    .stock-ja {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stock-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Metric Box */
+    .metric-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      color: var(--text-muted);
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    /* Toast Message */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .mobile-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+    .mobile-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .mobile-tab.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      border: 1px solid;
+    }
+    .alert-rose {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+      color: #9f1239;
+    }
+    .alert-teal {
+      background: var(--teal-soft);
+      border-color: #99f6e4;
+      color: #115e59;
+    }
+
+    .hidden { display: none !important; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-metrics { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .nav-tabs { display: none; }
+      .mobile-nav { display: block; }
+      .header-stats { display: none; }
+      .container { padding: 14px 12px 92px; }
+      .card { padding: 15px; }
+      .timer-display.lg { font-size: 48px; }
+      .day-pill .day-char { font-size: 13.5px; }
+      .day-pill .day-status { font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">EF</div>
+        <div>
+          <div class="brand-title">English Flow Studio</div>
+          <div class="brand-sub">技術議論・モデリング・Q&amp;A向け 英語学習コンパニオン</div>
+        </div>
+      </div>
+      <div class="header-stats" id="headerStats">今週: 0/7日・0分</div>
+    </div>
+
+    <!-- Desktop Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="メインナビゲーション">
+      <button class="nav-tab active" data-tab="today">📅 今日のメニュー</button>
+      <button class="nav-tab" data-tab="speaking">🎙️ 4/3/2録音</button>
+      <button class="nav-tab" data-tab="shadowing">🎧 シャドーイング</button>
+      <button class="nav-tab" data-tab="stock">📝 表現ストック</button>
+      <button class="nav-tab" data-tab="review">📊 日曜レビュー</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: 今日のメニュー ==================== -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="card">
+        <div class="flex-between mb-3">
+          <div>
+            <h1 class="card-title">週間スケジュール &amp; 今日のタスク</h1>
+            <p class="card-subtitle" id="weekLabelText">現在の週</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="学習モード切替">
+            <button type="button" class="mode-btn active" id="mode60Btn" data-mode="60">通常モード（60分）</button>
+            <button type="button" class="mode-btn" id="mode15Btn" data-mode="15">忙しい日（15分）</button>
+          </div>
+        </div>
+
+        <!-- Day selector pills -->
+        <div class="day-pills" id="dayPills"></div>
+
+        <!-- Theme Header -->
+        <div class="flex-between mt-3" style="padding: 12px 14px; background: var(--primary-soft); border-radius: 12px; border: 1px solid #e0e7ff;">
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--primary);" id="selectedDayBadge"></div>
+            <div style="font-size: 17px; font-weight: 800; color: var(--text);" id="selectedDayTheme"></div>
+          </div>
+          <div id="todayCompleteStatus"></div>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list mt-3" id="taskList"></div>
+
+        <div class="flex-between mt-4">
+          <div style="font-size: 12.5px; color: var(--text-soft);">
+            ※各タスクの「タイマーにセット」で下のタイマーに分数が入ります。
+          </div>
+          <button type="button" class="btn btn-emerald" id="completeDayBtn">✅ 今日の学習を完了にする</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Simple Task Timer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">⏱️ タスクタイマー</h2>
+              <p class="card-subtitle" id="taskTimerLabel">タスクを選択するか分数を調整してください</p>
+            </div>
+          </div>
+          <div class="timer-display" id="taskTimerDisplay">15:00</div>
+          <div class="flex-row" style="justify-content: center;">
+            <button type="button" class="btn btn-primary" id="taskTimerStartBtn">▶ 開始</button>
+            <button type="button" class="btn" id="taskTimerPauseBtn" disabled>⏸ 一時停止</button>
+            <button type="button" class="btn" id="taskTimerResetBtn">↺ リセット</button>
+          </div>
+          <div class="flex-row mt-3" style="justify-content: center;">
+            <button type="button" class="btn btn-sm" data-preset-min="5">5分</button>
+            <button type="button" class="btn btn-sm" data-preset-min="10">10分</button>
+            <button type="button" class="btn btn-sm" data-preset-min="15">15分</button>
+            <button type="button" class="btn btn-sm" data-preset-min="20">20分</button>
+            <button type="button" class="btn btn-sm" data-preset-min="30">30分</button>
+          </div>
+        </div>
+
+        <!-- Tailored Gem Prompt Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">✨ 専用Gem用プロンプト</h2>
+              <p class="card-subtitle">選択中の曜日・モードに合わせた指示文</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="copyDayPromptBtn">📋 コピー</button>
+          </div>
+          <div class="prompt-box" id="dayPromptText"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 4/3/2録音 ==================== -->
+    <section id="tab-speaking" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">🎙️ 4/3/2メソッド（瞬発スピーキング &amp; 録音）</h1>
+            <p class="card-subtitle">同じテーマを 4分 → 3分 → 2分 と時間を縮めて連続で話し、流暢さと構成力を鍛えます。</p>
+          </div>
+          <div id="recIndicator" class="rec-indicator hidden">
+            <span class="rec-dot"></span> 録音中
+          </div>
+        </div>
+
+        <div id="micErrorBanner" class="alert-box alert-rose hidden"></div>
+
+        <!-- Topic Selection -->
+        <div class="grid-2 mb-3">
+          <div>
+            <label class="field-label" for="topicPresetSelect">テーマを選択</label>
+            <div class="flex-row" style="flex-wrap: nowrap;">
+              <select id="topicPresetSelect"></select>
+              <button type="button" class="btn" id="shuffleTopicBtn" title="ランダムに選ぶ">🎲</button>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="customTopicInput">カスタムテーマ（自由入力）</label>
+            <input type="text" id="customTopicInput" placeholder="例: 実験条件を変更した理由を説明する" />
+          </div>
+        </div>
+
+        <!-- Round Cards -->
+        <div class="round-strip" id="roundStrip"></div>
+
+        <!-- Settings Row -->
+        <div class="grid-3 mb-3" style="background: var(--surface-alt); padding: 12px; border-radius: 12px; border: 1px solid var(--border);">
+          <div>
+            <label class="field-label" for="roundDurationPreset">時間設定</label>
+            <select id="roundDurationPreset">
+              <option value="240,180,120">標準（4分 → 3分 → 2分）</option>
+              <option value="120,90,60">短縮（2分 → 1.5分 → 1分）</option>
+              <option value="60,45,30">テスト・ウォームアップ（60 → 45 → 30秒）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="breakDurationSelect">ラウンド間休憩</label>
+            <select id="breakDurationSelect">
+              <option value="0">0秒（連続）</option>
+              <option value="15" selected>15秒</option>
+              <option value="30">30秒</option>
+            </select>
+          </div>
+          <div style="display: flex; align-items: flex-end; padding-bottom: 6px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="autoRecordToggle" checked style="width: 18px; height: 18px; accent-color: var(--rose);" />
+              タイマー連動で自動録音
+            </label>
+          </div>
+        </div>
+
+        <!-- Big Countdown -->
+        <div style="text-align: center; padding: 8px 0;">
+          <div id="speakingPhaseBadge" class="badge badge-indigo" style="font-size: 13px;">準備完了</div>
+          <div class="timer-display lg" id="speakingTimerDisplay">04:00</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="speakingProgressFill"></div>
+          </div>
+          <div class="flex-row" style="justify-content: center; margin-top: 14px;">
+            <button type="button" class="btn btn-primary" id="speakingStartBtn">▶ 開始</button>
+            <button type="button" class="btn" id="speakingPauseBtn" disabled>⏸ 一時停止</button>
+            <button type="button" class="btn" id="speakingSkipBtn">⏭ 次のラウンド</button>
+            <button type="button" class="btn" id="speakingResetBtn">↺ リセット</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recordings Playback -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🔊 今回のセッション録音</h2>
+            <p class="card-subtitle">ブラウザ内のメモリに保持されます。聞き比べやダウンロードが可能です（再読込で消えます）。</p>
+          </div>
+        </div>
+        <div class="grid-3" id="recordingsList">
+          <div class="alert-box alert-teal" style="grid-column: 1 / -1; margin: 0;">まだ録音はありません。上の「開始」ボタンを押してスピーチを録音してください。</div>
+        </div>
+      </div>
+
+      <!-- Quick Memo to Stock -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">✍️ 詰まった箇所・気になったフィラー（uh, like 等）</h2>
+            <p class="card-subtitle">メモは自動保存されます。「表現ストックへ送る」でそのまま転記できます。</p>
+          </div>
+          <button type="button" class="btn btn-teal btn-sm" id="sendSpeakingMemoBtn">＋ 表現ストックへ送る</button>
+        </div>
+        <textarea id="speakingMemoInput" placeholder="例: 「前提条件が崩れた場合は…」が出てこず uh が増えた。次回は If the assumption breaks down を試す。"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: シャドーイング ==================== -->
+    <section id="tab-shadowing" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">🎧 シャドーイングプレイヤー</h1>
+            <p class="card-subtitle">ローカル音源の速度変更（ピッチ維持）・A-B区間リピートに対応しています。</p>
+          </div>
+          <label class="btn btn-primary btn-sm" style="cursor: pointer;">
+            📂 音声・動画ファイルを選択
+            <input type="file" id="audioFileInput" accept="audio/*,video/*" class="hidden" />
+          </label>
+        </div>
+
+        <div id="audioFileName" style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">
+          ファイル未選択（下のサンプル音声ドリルもすぐ試せます）
+        </div>
+
+        <audio id="shadowAudio" class="hidden"></audio>
+        <video id="shadowVideo" class="hidden" playsinline style="width: 100%; max-height: 240px; border-radius: 12px; background: #0f172a; margin-bottom: 10px;"></video>
+
+        <!-- Timeline & A-B Highlight -->
+        <div class="timeline-wrap">
+          <div class="timeline-ab-highlight hidden" id="abHighlight"></div>
+          <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="100" step="0.1" value="0" />
+        </div>
+        <div class="flex-between" style="font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-soft);">
+          <span id="currentTimeText">0:00</span>
+          <span id="abStatusText">A-B区間: 未設定</span>
+          <span id="durationTimeText">0:00</span>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="flex-row mt-3" style="justify-content: center;">
+          <button type="button" class="btn" id="jumpBackBtn">⏪ -5秒</button>
+          <button type="button" class="btn btn-primary" id="playPauseBtn">▶ 再生</button>
+          <button type="button" class="btn" id="jumpFwdBtn">+5秒 ⏩</button>
+        </div>
+
+        <!-- Speed Controls -->
+        <div class="mt-4" style="padding: 12px; background: var(--surface-alt); border-radius: 12px; border: 1px solid var(--border);">
+          <div class="flex-between">
+            <span style="font-size: 12.5px; font-weight: 700;">再生速度: <span id="speedValueLabel" style="color: var(--primary);">1.00x</span></span>
+            <input type="range" id="speedSlider" min="0.7" max="1.6" step="0.05" value="1" style="width: 160px; accent-color: var(--primary);" />
+          </div>
+          <div class="speed-pills" id="speedPills">
+            <button type="button" class="speed-pill" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-pill" data-speed="0.85">0.85x</button>
+            <button type="button" class="speed-pill active" data-speed="1">1.0x</button>
+            <button type="button" class="speed-pill" data-speed="1.1">1.1x</button>
+            <button type="button" class="speed-pill" data-speed="1.2">1.2x</button>
+            <button type="button" class="speed-pill" data-speed="1.3">1.3x</button>
+            <button type="button" class="speed-pill" data-speed="1.5">1.5x</button>
+          </div>
+        </div>
+
+        <!-- A-B Repeat Controls -->
+        <div class="flex-row mt-3">
+          <button type="button" class="btn btn-sm" id="setABtn">[ A地点セット</button>
+          <button type="button" class="btn btn-sm" id="setBBtn">] B地点セット</button>
+          <button type="button" class="btn btn-sm btn-teal" id="toggleABBtn">🔁 リピート: OFF</button>
+          <button type="button" class="btn btn-sm" id="clearABBtn">クリア</button>
+        </div>
+        <div style="font-size: 11.5px; color: var(--text-soft); margin-top: 8px;">
+          PCショートカット: Space = 再生/一時停止 / [ = A地点 / ] = B地点 / ← → = ±5秒
+        </div>
+      </div>
+
+      <!-- Built-in Sample Drills (Web Speech API) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🗣️ サンプル音声ドリル（ブラウザ読み上げ）</h2>
+            <p class="card-subtitle">手元に音源がない場合でも、速度を変えてシャドーイングを試せます。</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-rose" id="stopSpeechBtn">■ 読み上げ停止</button>
+        </div>
+        <div id="sampleDrillsList" class="grid-3"></div>
+      </div>
+
+      <!-- Script & Notes -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📄 スクリプト &amp; 聞き取れなかった音メモ</h2>
+            <p class="card-subtitle">自動保存されます。</p>
+          </div>
+          <button type="button" class="btn btn-teal btn-sm" id="sendShadowNoteBtn">＋ 表現ストックへ追加</button>
+        </div>
+        <textarea id="shadowNotesInput" style="min-height: 110px;" placeholder="例: 'based on our preliminary run' の連結音が速くて落ちやすい。"></textarea>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 表現ストック ==================== -->
+    <section id="tab-stock" class="tab-panel">
+      <!-- Add Expression Form -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">📝 表現ストック（詰まった表現だけ管理）</h1>
+            <p class="card-subtitle">Googleスプレッドシート（英語表現ストック管理シート）と同一列構成です。</p>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-sm" id="openImportModalBtn">📥 一括貼り付けインポート</button>
+            <button type="button" class="btn btn-sm" id="copyLatestTsvBtn">📋 最新10件TSVコピー</button>
+            <button type="button" class="btn btn-sm btn-primary" id="exportCsvBtn">⬇️ Sheets用CSV</button>
+          </div>
+        </div>
+
+        <form id="addStockForm">
+          <div class="grid-3 mb-2">
+            <div>
+              <label class="field-label" for="stockSource">曜日・出典</label>
+              <select id="stockSource">
+                <option value="月_仕込み">月_仕込み</option>
+                <option value="水_4/3/2">水_4/3/2</option>
+                <option value="木_ライティング">木_ライティング</option>
+                <option value="金_ロールプレイ">金_ロールプレイ</option>
+                <option value="土_多読多聴">土_多読多聴</option>
+                <option value="実務・会議">実務・会議</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="stockTag">場面タグ</label>
+              <select id="stockTag">
+                <option value="仮説・根拠">仮説・根拠</option>
+                <option value="比較・トレードオフ">比較・トレードオフ</option>
+                <option value="方向転換・修正">方向転換・修正</option>
+                <option value="数値・条件説明">数値・条件説明</option>
+                <option value="Q&A・反論対応">Q&amp;A・反論対応</option>
+                <option value="会議進行・要約">会議進行・要約</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="stockStatus">定着度</label>
+              <select id="stockStatus">
+                <option value="未着手">未着手</option>
+                <option value="復習中">復習中</option>
+                <option value="定着">定着</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-2">
+            <div>
+              <label class="field-label" for="stockJa">言いたかった日本語 *</label>
+              <input type="text" id="stockJa" required placeholder="例: その前提条件を見直す必要があります" />
+            </div>
+            <div>
+              <label class="field-label" for="stockEn">自然な英語表現 *</label>
+              <input type="text" id="stockEn" required placeholder="例: We need to revisit that underlying assumption." />
+            </div>
+          </div>
+
+          <div class="grid-2 mb-3">
+            <div>
+              <label class="field-label" for="stockOriginal">自分の元の英語（任意）</label>
+              <input type="text" id="stockOriginal" placeholder="例: We have to check that basic condition again." />
+            </div>
+            <div>
+              <label class="field-label" for="stockExample">応用・例文（任意）</label>
+              <input type="text" id="stockExample" placeholder="例: Given the new data, let's revisit our assumption." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">＋ ストックに追加</button>
+        </form>
+      </div>
+
+      <!-- Filters & List -->
+      <div class="card">
+        <div class="grid-3 mb-3">
+          <div>
+            <input type="search" id="stockSearchInput" placeholder="キーワード検索..." />
+          </div>
+          <div class="flex-row" style="flex-wrap: nowrap;">
+            <select id="filterTagSelect">
+              <option value="ALL">全タグ</option>
+              <option value="仮説・根拠">仮説・根拠</option>
+              <option value="比較・トレードオフ">比較・トレードオフ</option>
+              <option value="方向転換・修正">方向転換・修正</option>
+              <option value="数値・条件説明">数値・条件説明</option>
+              <option value="Q&A・反論対応">Q&amp;A・反論対応</option>
+              <option value="会議進行・要約">会議進行・要約</option>
+              <option value="その他">その他</option>
+            </select>
+            <select id="filterStatusSelect">
+              <option value="ALL">全ステータス</option>
+              <option value="未着手">未着手</option>
+              <option value="復習中">復習中</option>
+              <option value="定着">定着</option>
+            </select>
+          </div>
+          <div>
+            <select id="filterSourceSelect">
+              <option value="ALL">全出典</option>
+              <option value="月_仕込み">月_仕込み</option>
+              <option value="水_4/3/2">水_4/3/2</option>
+              <option value="木_ライティング">木_ライティング</option>
+              <option value="金_ロールプレイ">金_ロールプレイ</option>
+              <option value="土_多読多聴">土_多読多聴</option>
+              <option value="実務・会議">実務・会議</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="stockCountText" style="font-size: 12.5px; color: var(--text-soft); margin-bottom: 10px;"></div>
+        <div class="stock-list" id="stockList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 日曜レビュー ==================== -->
+    <section id="tab-review" class="tab-panel">
+      <div class="grid-metrics">
+        <div class="metric-box">
+          <div class="metric-val" id="metricDays">0/7</div>
+          <div class="metric-label">今週の完了日数</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricMinutes">0</div>
+          <div class="metric-label">学習時間（分）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricBusyCount">0</div>
+          <div class="metric-label">15分版回数</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricPending">0</div>
+          <div class="metric-label">未着手・復習中</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="metricMastered">0</div>
+          <div class="metric-label">定着ストック</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h1 class="card-title">📊 週次レビューチェックリスト</h1>
+            <p class="card-subtitle">日曜日の仕上げとして、今週のやりっぱなしを防ぎ翌週へつなげます。</p>
+          </div>
+        </div>
+        <div class="task-list" id="reviewChecklist"></div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="reviewFillerInput">今週のフィラー・詰まり傾向</label>
+            <textarea id="reviewFillerInput" placeholder="例: 数値の比較で 'more big' と口が滑りがち。uh が冒頭に多い。"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="reviewNextThemeInput">翌週の議論テーマ・強化ポイント</label>
+            <textarea id="reviewNextThemeInput" placeholder="例: モデルの不確実性と前提条件の限界を簡潔に説明する表現を固める。"></textarea>
+          </div>
+        </div>
+        <div class="flex-row mt-3">
+          <button type="button" class="btn btn-primary" id="copyWeeklyTsvBtn">📋 週次ログを1行TSVでコピー（Sheets用）</button>
+          <button type="button" class="btn btn-teal" id="copyWeeklyPromptBtn">✨ 専用Gemに週次レビューを依頼するプロンプトをコピー</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+    <div class="mobile-nav-inner">
+      <button class="mobile-tab active" data-tab="today"><span>📅</span><span>今日</span></button>
+      <button class="mobile-tab" data-tab="speaking"><span>🎙️</span><span>4/3/2</span></button>
+      <button class="mobile-tab" data-tab="shadowing"><span>🎧</span><span>シャドー</span></button>
+      <button class="mobile-tab" data-tab="stock"><span>📝</span><span>ストック</span></button>
+      <button class="mobile-tab" data-tab="review"><span>📊</span><span>レビュー</span></button>
+    </div>
+  </nav>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title">📥 一括貼り付けインポート</h2>
+        <button type="button" class="btn btn-sm" id="closeImportModalBtn">✕ 閉じる</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">
+        Geminiのチャット出力（Markdown表 `| ... |` またはタブ区切りTSV）をそのまま貼り付けてください。ヘッダー行は自動でスキップされます。
+      </p>
+      <textarea id="importTextarea" style="min-height: 180px; font-family: monospace; font-size: 12.5px;" placeholder="例（TSVまたはMarkdown表）：
+| 2026-12-30 | 金_ロールプレイ | Q&A・反論対応 | その点は別の前提に基づいています | It is another idea. | That's based on a different assumption. | | 0 | | 未着手 |"></textarea>
+      <div class="flex-row mt-3" style="justify-content: flex-end;">
+        <button type="button" class="btn" id="cancelImportBtn">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="executeImportBtn">インポート実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. Storage Utilities & Constants
+      // ============================================================
+      const STORAGE_KEY = 'english_flow_studio_v1';
+
+      function getWeekKey(dateObj = new Date()) {
+        const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        const day = d.getDay(); // 0=Sun..6=Sat
+        const diffToMon = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diffToMon);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getCurrentWeekdayKey() {
+        const map = ['日', '月', '火', '水', '木', '金', '土'];
+        return map[new Date().getDay()];
+      }
+
+      const DAYS_ORDER = ['月', '火', '水', '木', '金', '土', '日'];
+
+      const SCHEDULE_DATA = {
+        '月': {
+          theme: '表現・語彙の仕込み',
+          '60': [
+            { text: '通勤・移動中のリスニング', type: 'ながら', min: 15, tool: '音源 / Notebook' },
+            { text: '業務で使う議論フレーズ整理（仮説・比較・数値説明）', type: '机上', min: 25, tool: '専用Gem + Notebook' },
+            { text: '短文作成（3〜5文）＋音読・表現ストック記録', type: '机上', min: 20, tool: '専用Gem / Sheets' }
+          ],
+          '15': [
+            { text: '今週の議論フレーズ5個を音読＆短文1つ作成', type: '机上', min: 15, tool: '表現ストック' }
+          ],
+          prompt60: '今週の技術ミーティング（モデリング・シミュレーション議論）で使える「仮説・比較・数値説明・方向転換」の自然な英語フレーズを10個提案し、各表現に短い実務例文を添えてください。',
+          prompt15: '技術ミーティングでそのまま使える重要フレーズを5個だけ厳選し、音読しやすい例文を1つずつ出してください。'
+        },
+        '火': {
+          theme: 'シャドーイング（聴解と発音）',
+          '60': [
+            { text: '精聴・スクリプト確認', type: '机上', min: 15, tool: 'Notebook' },
+            { text: 'シャドーイング（速度変更・A-Bリピート）', type: '机上', min: 30, tool: '本アプリ（シャドーイング）' },
+            { text: '聞き取れなかった箇所の復習・メモ', type: 'ながら/机上', min: 15, tool: '本アプリ / Sheets' }
+          ],
+          '15': [
+            { text: '1音源を1.0倍→1.2倍でシャドーイング（10分）', type: '机上', min: 10, tool: '本アプリ' },
+            { text: '聞き取れなかった音・連結をメモ（5分）', type: '机上', min: 5, tool: '表現ストック' }
+          ],
+          prompt60: '以下の英文スクリプトについて、リンキング（連結）・音の脱落・強弱がつきやすい箇所を3〜5点指摘し、シャドーイング時の注意点を教えてください。',
+          prompt15: '次の短い英文1段落で、ネイティブが速く発音すると聞き取りにくい箇所を3つだけ簡潔に教えてください。'
+        },
+        '水': {
+          theme: '瞬発スピーキング（独り言・4/3/2）',
+          '60': [
+            { text: '月曜の表現を音読', type: '机上', min: 10, tool: '表現ストック' },
+            { text: '4/3/2メソッド（4分→3分→2分 連続録音）', type: '机上', min: 30, tool: '本アプリ（4/3/2録音）' },
+            { text: '詰まった箇所の言い換え・再音読', type: '机上', min: 20, tool: '専用Gem' }
+          ],
+          '15': [
+            { text: 'テーマ1つで2分間スピーチ録音＋詰まった表現1つメモ', type: '机上', min: 15, tool: '本アプリ（4/3/2録音）' }
+          ],
+          prompt60: '先ほど4/3/2メソッドで話した英語の文字起こしを添えます。フィラー（uh, like等）の傾向、同じ動詞の繰り返し、より自然な技術議論表現への言い換えをリスト化し、最後にSheets転記用のTSV形式で「詰まった表現」を出力してください。',
+          prompt15: '2分間スピーチで言いたかったのに詰まった次の日本語を、技術ミーティングで自然な英語表現に2パターンだけ言い換えてください。'
+        },
+        '木': {
+          theme: 'ライティング→口頭化',
+          '60': [
+            { text: '会議サマリーやメール作成（結論ファースト）', type: '机上', min: 20, tool: 'Google Docs' },
+            { text: '推敲・添削で自然な表現に修正', type: '机上', min: 20, tool: '専用Gem' },
+            { text: '修正文を見ずに口頭で説明', type: '机上/ながら', min: 20, tool: 'Gemini Live' }
+          ],
+          '15': [
+            { text: '結論ファーストで3文メモ作成→見ずに口頭説明3回', type: '机上', min: 15, tool: '専用Gem / 独り言' }
+          ],
+          prompt60: '以下の英語サマリーを、海外技術メンバーに伝わる「結論ファースト・簡潔・自然」な表現に添削してください。修正理由も簡単に添えてください。',
+          prompt15: '次の3文の英語メモを、より自然なビジネス英語に整えてください。口頭で言いやすい短い文にしてください。'
+        },
+        '金': {
+          theme: '実践ロールプレイ',
+          '60': [
+            { text: '今週のストック表現の総復習', type: 'ながら', min: 10, tool: '表現ストック' },
+            { text: '模擬会議・Q&Aロールプレイ（想定外の質問・反論あり）', type: 'ながら/机上', min: 35, tool: 'Gemini Live' },
+            { text: 'フィードバック記録＆詰まった表現ストック追加', type: '机上', min: 15, tool: '専用Gem / Sheets' }
+          ],
+          '15': [
+            { text: 'Gemini LiveでQ&Aを2往復だけ実施＋言い換え1つメモ', type: 'ながら/机上', min: 15, tool: 'Gemini Live' }
+          ],
+          prompt60: '海外メンバーとの技術ミーティング後のQ&Aを想定したロールプレイを行ってください。私はモデリング・シミュレーションの成果を説明します。厳しめの質問や前提条件へのツッコミも混ぜ、回答のたびに自然な英語表現へのフィードバックをお願いします。',
+          prompt15: '技術Q&Aロールプレイを2往復だけ実施してください。質問を1つ投げかけ、私の回答後に自然な言い換えを1つだけ教えてください。'
+        },
+        '土': {
+          theme: '多読・多聴（処理速度）',
+          '60': [
+            { text: '専門分野・ニュースの記事や動画（辞書を極力引かない）', type: 'ながら/机上', min: 30, tool: 'Notebook / YouTube' },
+            { text: '内容を英語で3分間要約（口頭）', type: '机上', min: 20, tool: 'Gemini Live' },
+            { text: '気になった表現のメモ', type: '机上', min: 10, tool: '表現ストック' }
+          ],
+          '15': [
+            { text: '英語記事1本または動画3分を見て口頭1分要約', type: 'ながら/机上', min: 15, tool: 'Notebook / Live' }
+          ],
+          prompt60: '今読んだ（聴いた）技術記事について、見ずに英語で3分間要約します。元のソースと照らし合わせて、抜け漏れや誤解がないか確認し、より的確な要約表現を3つ提案してください。',
+          prompt15: '今から1分間で英語記事の要約を話します。要点が正しく伝わっているかと、改善できる表現を1つだけフィードバックしてください。'
+        },
+        '日': {
+          theme: '週次レビュー・調整',
+          '60': [
+            { text: '録音音声の聞き返し＋今週の表現復習', type: '机上', min: 25, tool: 'Sheets / 本アプリ' },
+            { text: '翌週の議論テーマの語彙チェック', type: '机上', min: 20, tool: '専用Gem' },
+            { text: '軽い英語コンテンツ視聴・予定調整', type: 'ながら', min: 15, tool: 'YouTube / Calendar' }
+          ],
+          '15': [
+            { text: '「未着手・復習中」表現を5個見返し翌週テーマを1行決める', type: '机上', min: 15, tool: '本アプリ（レビュー）' }
+          ],
+          prompt60: '今週の英語学習の振り返りをします。詰まった表現リストとフィラー傾向をもとに、来週重点的に強化すべき表現カテゴリと、平日60分メニューの微調整案を3点提案してください。',
+          prompt15: '来週の技術議論テーマ（1行）に合わせて、事前に押さえておくべき英語フレーズを3個だけ教えてください。'
+        }
+      };
+
+      const SPEAKING_TOPICS = [
+        'Explaining the core assumptions behind your current model',
+        'Comparing two scale-up options and their trade-offs',
+        'Pivoting your approach after receiving manager feedback',
+        'Answering skeptical Q&A about simulation uncertainty',
+        'Summarizing this week’s key experiment results and next steps',
+        'Justifying why you dropped an alternative hypothesis'
+      ];
+
+      const SAMPLE_DRILLS = [
+        {
+          title: '仮説・前提の説明',
+          text: 'Before diving into the numbers, let me briefly clarify two underlying assumptions in our model. First, we assumed steady-state conditions based on last quarter’s baseline. Second, we excluded extreme outliers to avoid skewing the sensitivity analysis.'
+        },
+        {
+          title: '比較・トレードオフ',
+          text: 'Option A delivers faster convergence, while Option B provides better robustness under noisy inputs. Given our tight schedule this month, I recommend starting with Option A and running a targeted validation on Option B.'
+        },
+        {
+          title: 'Q&A・方向転換',
+          text: 'That is a fair point. If we relax that boundary condition, the variance increases noticeably. Rather than defending the current setup, let us rerun a quick sweep this week and revisit the decision on Friday.'
+        }
+      ];
+
+      const REVIEW_CHECKLIST_ITEMS = [
+        '水曜4/3/2の録音音声を聞き返し、フィラー（uh / like 等）や同じ動詞の連発を確認した',
+        '今週「詰まった表現」をGoogleスプレッドシートへ転記した',
+        '「未着手・復習中」の表現を声に出して1回ずつ音読した',
+        '翌週の議論テーマ・使う予定の語彙を専用Gemで確認した',
+        '翌週のGoogleカレンダー学習枠（残業・予定と干渉する日）を微調整した'
+      ];
+
+      const DEFAULT_STOCK = [
+        {
+          id: 'seed-1',
+          date: getTodayStr(),
+          source: '月_仕込み',
+          tag: '仮説・根拠',
+          ja: 'その前提条件を見直す必要があります',
+          original: 'We have to check that basic condition again.',
+          en: 'We need to revisit that underlying assumption.',
+          example: 'Given the new test results, let’s revisit our underlying assumption.',
+          reviews: 0,
+          lastReviewed: '',
+          status: '未着手'
+        },
+        {
+          id: 'seed-2',
+          date: getTodayStr(),
+          source: '水_4/3/2',
+          tag: '比較・トレードオフ',
+          ja: '精度と計算コストのトレードオフがあります',
+          original: 'There is a balance between accuracy and time.',
+          en: 'There is a trade-off between accuracy and computational cost.',
+          example: 'When scaling up, we should carefully weigh accuracy against computational cost.',
+          reviews: 1,
+          lastReviewed: getTodayStr(),
+          status: '復習中'
+        },
+        {
+          id: 'seed-3',
+          date: getTodayStr(),
+          source: '金_ロールプレイ',
+          tag: 'Q&A・反論対応',
+          ja: '現時点ではデータが不十分で断定できません',
+          original: 'I cannot say clearly now because data is small.',
+          en: 'We don’t have enough data yet to draw a firm conclusion.',
+          example: 'That’s a great question, though we don’t have enough data yet to draw a firm conclusion.',
+          reviews: 2,
+          lastReviewed: getTodayStr(),
+          status: '定着'
+        }
+      ];
+
+      // ============================================================
+      // 2. State Management
+      // ============================================================
+      let state = {
+        selectedDay: getCurrentWeekdayKey(),
+        mode: '60',
+        weekLogs: {},       // { [weekKey]: { [day]: { completed, mode, minutes, tasks: {} } } }
+        reviewState: {},    // { [weekKey]: { checks: {}, filler: '', nextTheme: '' } }
+        stock: [],
+        speakingMemo: '',
+        shadowNotes: ''
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(state, parsed);
+          }
+          if (!Array.isArray(state.stock) || state.stock.length === 0) {
+            state.stock = DEFAULT_STOCK.slice();
+          }
+          if (!state.selectedDay || !SCHEDULE_DATA[state.selectedDay]) {
+            state.selectedDay = getCurrentWeekdayKey();
+          }
+        } catch (err) {
+          console.warn('Failed to load state:', err);
+          state.stock = DEFAULT_STOCK.slice();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Failed to save state:', err);
+          showToast('保存に失敗しました（ストレージ容量を確認してください）');
+        }
+      }
+
+      function ensureWeekData(weekKey) {
+        if (!state.weekLogs[weekKey]) state.weekLogs[weekKey] = {};
+        if (!state.reviewState[weekKey]) {
+          state.reviewState[weekKey] = { checks: {}, filler: '', nextTheme: '' };
+        }
+      }
+
+      // ============================================================
+      // 3. UI Helpers (Toast, Clipboard, Audio Beep)
+      // ============================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function copyText(text, successMsg = 'コピーしました') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        } catch (err) {
+          showToast('コピーできませんでした');
+        }
+      }
+
+      function playChime(freq = 880, duration = 0.22, count = 1) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          for (let i = 0; i < count; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + i * (duration + 0.12);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.02);
+          }
+        } catch (err) {
+          // Ignore audio context restriction errors
+        }
+      }
+
+      function formatSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ============================================================
+      // 4. Tab Navigation
+      // ============================================================
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById(`tab-${tabId}`);
+        if (panel) panel.classList.add('active');
+
+        document.querySelectorAll('.nav-tab, .mobile-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+
+        if (tabId === 'review') renderReview();
+        if (tabId === 'stock') renderStockList();
+      }
+
+      document.querySelectorAll('.nav-tab, .mobile-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // ============================================================
+      // 5. Tab 1: Today / Weekly Schedule
+      // ============================================================
+      function renderTodayTab() {
+        const wk = getWeekKey();
+        ensureWeekData(wk);
+        const weekLog = state.weekLogs[wk];
+
+        document.getElementById('weekLabelText').textContent = `対象週: ${wk}〜`;
+
+        // Header stats
+        let completedDays = 0;
+        let totalMin = 0;
+        DAYS_ORDER.forEach(d => {
+          if (weekLog[d] && weekLog[d].completed) {
+            completedDays++;
+            totalMin += Number(weekLog[d].minutes || 0);
+          }
+        });
+        document.getElementById('headerStats').textContent = `今週: ${completedDays}/7日・${totalMin}分`;
+
+        // Mode toggle UI
+        document.getElementById('mode60Btn').classList.toggle('active', state.mode === '60');
+        document.getElementById('mode15Btn').classList.toggle('active', state.mode === '15');
+        document.getElementById('mode15Btn').classList.toggle('busy', state.mode === '15');
+
+        // Day Pills
+        const pillsEl = document.getElementById('dayPills');
+        pillsEl.innerHTML = DAYS_ORDER.map(day => {
+          const log = weekLog[day];
+          const isDone = log && log.completed;
+          const isSelected = state.selectedDay === day;
+          const statusLabel = isDone ? `${log.minutes}m✓` : (day === getCurrentWeekdayKey() ? '今日' : '未完');
+          return `
+            <button type="button" class="day-pill ${isSelected ? 'selected' : ''} ${isDone ? 'completed' : ''}" data-day="${day}">
+              <span class="day-char">${day}</span>
+              <span class="day-status">${statusLabel}</span>
+            </button>
+          `;
+        }).join('');
+
+        pillsEl.querySelectorAll('.day-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDay = btn.dataset.day;
+            saveState();
+            renderTodayTab();
+          });
+        });
+
+        // Theme & Tasks
+        const dayData = SCHEDULE_DATA[state.selectedDay];
+        document.getElementById('selectedDayBadge').textContent = `${state.selectedDay}曜日のテーマ ・ ${state.mode === '60' ? '通常モード（60分版）' : '忙しい日モード（15分版）'}`;
+        document.getElementById('selectedDayTheme').textContent = dayData.theme;
+
+        const dayLog = weekLog[state.selectedDay] || { completed: false, mode: state.mode, minutes: 0, tasks: {} };
+        const completeStatusEl = document.getElementById('todayCompleteStatus');
+        const completeBtn = document.getElementById('completeDayBtn');
+
+        if (dayLog.completed) {
+          completeStatusEl.innerHTML = `<span class="badge badge-emerald">完了済み（${dayLog.mode}分版）</span>`;
+          completeBtn.textContent = '↺ 完了を取り消す';
+          completeBtn.classList.remove('btn-emerald');
+        } else {
+          completeStatusEl.innerHTML = `<span class="badge badge-slate">未完了</span>`;
+          completeBtn.textContent = `✅ ${state.selectedDay}曜の学習を完了にする（${state.mode}分）`;
+          completeBtn.classList.add('btn-emerald');
+        }
+
+        const tasks = dayData[state.mode];
+        const taskListEl = document.getElementById('taskList');
+        taskListEl.innerHTML = tasks.map((t, idx) => {
+          const checkKey = `${state.mode}-${idx}`;
+          const isChecked = !!(dayLog.tasks && dayLog.tasks[checkKey]);
+          const badgeClass = t.type.includes('ながら') ? 'badge-amber' : 'badge-indigo';
+          return `
+            <div class="task-item ${isChecked ? 'done' : ''}">
+              <input type="checkbox" class="task-checkbox" data-check-key="${checkKey}" ${isChecked ? 'checked' : ''} />
+              <div class="task-body">
+                <div class="task-title">${escapeHtml(t.text)}</div>
+                <div class="task-meta">
+                  <span class="badge ${badgeClass}">${escapeHtml(t.type)}</span>
+                  <span class="badge badge-teal">${t.min}分</span>
+                  <span class="badge badge-slate">🛠 ${escapeHtml(t.tool)}</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-sm" data-load-min="${t.min}" data-load-label="${escapeHtml(t.text)}">⏱️ セット</button>
+            </div>
+          `;
+        }).join('');
+
+        taskListEl.querySelectorAll('.task-checkbox').forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (!weekLog[state.selectedDay]) {
+              weekLog[state.selectedDay] = { completed: false, mode: state.mode, minutes: 0, tasks: {} };
+            }
+            if (!weekLog[state.selectedDay].tasks) weekLog[state.selectedDay].tasks = {};
+            weekLog[state.selectedDay].tasks[cb.dataset.checkKey] = cb.checked;
+            saveState();
+            renderTodayTab();
+          });
+        });
+
+        taskListEl.querySelectorAll('[data-load-min]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            setTaskTimer(Number(btn.dataset.loadMin), btn.dataset.loadLabel);
+            showToast(`タイマーを ${btn.dataset.loadMin}分 にセットしました`);
+          });
+        });
+
+        // Prompt text
+        const promptText = state.mode === '60' ? dayData.prompt60 : dayData.prompt15;
+        document.getElementById('dayPromptText').textContent = promptText;
+      }
+
+      document.getElementById('mode60Btn').addEventListener('click', () => {
+        state.mode = '60';
+        saveState();
+        renderTodayTab();
+      });
+      document.getElementById('mode15Btn').addEventListener('click', () => {
+        state.mode = '15';
+        saveState();
+        renderTodayTab();
+      });
+
+      document.getElementById('completeDayBtn').addEventListener('click', () => {
+        const wk = getWeekKey();
+        ensureWeekData(wk);
+        const day = state.selectedDay;
+        const current = state.weekLogs[wk][day];
+        if (current && current.completed) {
+          current.completed = false;
+          current.minutes = 0;
+          showToast(`${day}曜日の完了を取り消しました`);
+        } else {
+          state.weekLogs[wk][day] = {
+            completed: true,
+            mode: state.mode,
+            minutes: Number(state.mode),
+            tasks: current ? current.tasks : {}
+          };
+          playChime(660, 0.16, 2);
+          showToast(`${day}曜日の学習（${state.mode}分）を完了記録しました！`);
+        }
+        saveState();
+        renderTodayTab();
+      });
+
+      document.getElementById('copyDayPromptBtn').addEventListener('click', () => {
+        copyText(document.getElementById('dayPromptText').textContent, '専用Gem用プロンプトをコピーしました');
+      });
+
+      // Simple Task Timer
+      let taskTimerTotal = 15 * 60;
+      let taskTimerRemain = 15 * 60;
+      let taskTimerInterval = null;
+
+      function updateTaskTimerUI() {
+        document.getElementById('taskTimerDisplay').textContent = formatSec(taskTimerRemain);
+      }
+
+      function setTaskTimer(minutes, label = '') {
+        clearInterval(taskTimerInterval);
+        taskTimerInterval = null;
+        taskTimerTotal = minutes * 60;
+        taskTimerRemain = taskTimerTotal;
+        document.getElementById('taskTimerStartBtn').disabled = false;
+        document.getElementById('taskTimerPauseBtn').disabled = true;
+        if (label) document.getElementById('taskTimerLabel').textContent = label;
+        updateTaskTimerUI();
+      }
+
+      document.getElementById('taskTimerStartBtn').addEventListener('click', () => {
+        if (taskTimerInterval || taskTimerRemain <= 0) return;
+        document.getElementById('taskTimerStartBtn').disabled = true;
+        document.getElementById('taskTimerPauseBtn').disabled = false;
+        taskTimerInterval = setInterval(() => {
+          taskTimerRemain--;
+          updateTaskTimerUI();
+          if (taskTimerRemain <= 0) {
+            clearInterval(taskTimerInterval);
+            taskTimerInterval = null;
+            document.getElementById('taskTimerStartBtn').disabled = false;
+            document.getElementById('taskTimerPauseBtn').disabled = true;
+            playChime(880, 0.25, 3);
+            showToast('タイマーが終了しました！');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('taskTimerPauseBtn').addEventListener('click', () => {
+        clearInterval(taskTimerInterval);
+        taskTimerInterval = null;
+        document.getElementById('taskTimerStartBtn').disabled = false;
+        document.getElementById('taskTimerPauseBtn').disabled = true;
+      });
+
+      document.getElementById('taskTimerResetBtn').addEventListener('click', () => {
+        clearInterval(taskTimerInterval);
+        taskTimerInterval = null;
+        taskTimerRemain = taskTimerTotal;
+        document.getElementById('taskTimerStartBtn').disabled = false;
+        document.getElementById('taskTimerPauseBtn').disabled = true;
+        updateTaskTimerUI();
+      });
+
+      document.querySelectorAll('[data-preset-min]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = Number(btn.dataset.presetMin);
+          setTaskTimer(m, `${m}分タイマー`);
+        });
+      });
+
+      // ============================================================
+      // 6. Tab 2: 4/3/2 Method & Recording
+      // ============================================================
+      let spDurations = [240, 180, 120];
+      let spBreakSec = 15;
+      let spRoundIdx = 0;      // 0, 1, 2
+      let spIsBreak = false;
+      let spRemain = 240;
+      let spInterval = null;
+      let spRunning = false;
+
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let audioChunks = [];
+      let sessionRecordings = [null, null, null];
+
+      function initSpeakingTopics() {
+        const sel = document.getElementById('topicPresetSelect');
+        sel.innerHTML = SPEAKING_TOPICS.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        document.getElementById('shuffleTopicBtn').addEventListener('click', () => {
+          const idx = Math.floor(Math.random() * SPEAKING_TOPICS.length);
+          sel.selectedIndex = idx;
+          showToast('テーマをシャッフルしました');
+        });
+      }
+
+      function renderRoundStrip() {
+        const strip = document.getElementById('roundStrip');
+        strip.innerHTML = spDurations.map((sec, i) => {
+          const label = sec >= 60 ? `${sec / 60 % 1 === 0 ? sec / 60 : (sec / 60).toFixed(1)}分` : `${sec}秒`;
+          const isCurrent = spRoundIdx === i && spRunning && !spIsBreak;
+          const isDone = spRoundIdx > i || (sessionRecordings[i] !== null);
+          return `
+            <div class="round-card ${isCurrent ? 'active' : ''} ${isDone && !isCurrent ? 'done' : ''}">
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-soft);">Round ${i + 1}</div>
+              <div style="font-size: 18px; font-weight: 800; color: var(--text);">${label}</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">${sessionRecordings[i] ? '録音済み' : (isCurrent ? '進行中' : '待機')}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function updateSpeakingUI() {
+        document.getElementById('speakingTimerDisplay').textContent = formatSec(spRemain);
+        const total = spIsBreak ? (spBreakSec || 1) : spDurations[spRoundIdx];
+        const pct = Math.min(100, Math.max(0, ((total - spRemain) / total) * 100));
+        document.getElementById('speakingProgressFill').style.width = `${pct}%`;
+
+        const badge = document.getElementById('speakingPhaseBadge');
+        if (!spRunning && spRoundIdx === 0 && spRemain === spDurations[0] && !spIsBreak) {
+          badge.textContent = '準備完了';
+          badge.className = 'badge badge-indigo';
+        } else if (spIsBreak) {
+          badge.textContent = `休憩中（次は Round ${spRoundIdx + 1}）`;
+          badge.className = 'badge badge-amber';
+        } else {
+          badge.textContent = `Round ${spRoundIdx + 1} / 3 実施中`;
+          badge.className = 'badge badge-teal';
+        }
+        renderRoundStrip();
+      }
+
+      function getBestMimeType() {
+        if (!window.MediaRecorder) return '';
+        const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'];
+        for (const c of candidates) {
+          if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) return c;
+        }
+        return '';
+      }
+
+      async function startRecording(roundIndex) {
+        const errBanner = document.getElementById('micErrorBanner');
+        if (!document.getElementById('autoRecordToggle').checked) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          errBanner.textContent = 'このブラウザはマイク録音に対応していません（タイマーのみで続行します）。';
+          errBanner.classList.remove('hidden');
+          return;
+        }
+        try {
+          if (!mediaStream) {
+            mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+          errBanner.classList.add('hidden');
+          audioChunks = [];
+          const mimeType = getBestMimeType();
+          mediaRecorder = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
+          mediaRecorder.ondataavailable = e => {
+            if (e.data && e.data.size > 0) audioChunks.push(e.data);
+          };
+          mediaRecorder.onstop = () => {
+            if (audioChunks.length === 0) return;
+            const actualMime = mediaRecorder.mimeType || mimeType || 'audio/webm';
+            const ext = actualMime.includes('mp4') ? 'm4a' : (actualMime.includes('ogg') ? 'ogg' : 'webm');
+            const blob = new Blob(audioChunks, { type: actualMime });
+            const url = URL.createObjectURL(blob);
+            sessionRecordings[roundIndex] = { url, blob, ext, duration: spDurations[roundIndex] };
+            renderRecordings();
+            renderRoundStrip();
+          };
+          mediaRecorder.start();
+          document.getElementById('recIndicator').classList.remove('hidden');
+        } catch (err) {
+          errBanner.textContent = 'マイクへのアクセスが許可されませんでした（ブラウザ設定を確認してください）。タイマーのみで続行します。';
+          errBanner.classList.remove('hidden');
+        }
+      }
+
+      function stopRecording() {
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          try { mediaRecorder.stop(); } catch (e) {}
+        }
+        document.getElementById('recIndicator').classList.add('hidden');
+      }
+
+      function renderRecordings() {
+        const container = document.getElementById('recordingsList');
+        const hasAny = sessionRecordings.some(Boolean);
+        if (!hasAny) {
+          container.innerHTML = `<div class="alert-box alert-teal" style="grid-column: 1 / -1; margin: 0;">まだ録音はありません。上の「開始」ボタンを押してスピーチを録音してください。</div>`;
+          return;
+        }
+        container.innerHTML = sessionRecordings.map((rec, i) => {
+          if (!rec) {
+            return `<div class="round-card"><div style="font-size:12px;color:var(--text-soft);">Round ${i + 1}（未録音）</div></div>`;
+          }
+          const lbl = `432_round${i + 1}.${rec.ext}`;
+          return `
+            <div class="round-card" style="text-align: left;">
+              <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Round ${i + 1}</div>
+              <audio controls src="${rec.url}" style="width: 100%; height: 34px;"></audio>
+              <div class="mt-2">
+                <a class="btn btn-sm" href="${rec.url}" download="${lbl}" style="text-decoration:none; width:100%;">⬇️ 保存 (${rec.ext})</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function advanceSpeakingPhase() {
+        stopRecording();
+        if (!spIsBreak) {
+          if (spRoundIdx < 2) {
+            if (spBreakSec > 0) {
+              spIsBreak = true;
+              spRemain = spBreakSec;
+              playChime(520, 0.15, 2);
+              updateSpeakingUI();
+            } else {
+              spRoundIdx++;
+              spIsBreak = false;
+              spRemain = spDurations[spRoundIdx];
+              playChime(740, 0.18, 2);
+              startRecording(spRoundIdx);
+              updateSpeakingUI();
+            }
+          } else {
+            // Finished all 3 rounds
+            clearInterval(spInterval);
+            spInterval = null;
+            spRunning = false;
+            document.getElementById('speakingStartBtn').disabled = false;
+            document.getElementById('speakingPauseBtn').disabled = true;
+            playChime(880, 0.22, 3);
+            showToast('4/3/2メソッド全3ラウンド完了！お疲れ様でした。');
+            updateSpeakingUI();
+          }
+        } else {
+          // Break ended -> next round
+          spIsBreak = false;
+          spRoundIdx++;
+          spRemain = spDurations[spRoundIdx];
+          playChime(740, 0.18, 2);
+          startRecording(spRoundIdx);
+          updateSpeakingUI();
+        }
+      }
+
+      document.getElementById('roundDurationPreset').addEventListener('change', (e) => {
+        spDurations = e.target.value.split(',').map(Number);
+        resetSpeaking();
+      });
+      document.getElementById('breakDurationSelect').addEventListener('change', (e) => {
+        spBreakSec = Number(e.target.value);
+      });
+
+      document.getElementById('speakingStartBtn').addEventListener('click', () => {
+        if (spRunning) return;
+        spRunning = true;
+        document.getElementById('speakingStartBtn').disabled = true;
+        document.getElementById('speakingPauseBtn').disabled = false;
+        if (!spIsBreak) startRecording(spRoundIdx);
+        updateSpeakingUI();
+        spInterval = setInterval(() => {
+          spRemain--;
+          if (spRemain === 10 && !spIsBreak) playChime(600, 0.12, 1);
+          if (spRemain <= 0) {
+            advanceSpeakingPhase();
+          } else {
+            updateSpeakingUI();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('speakingPauseBtn').addEventListener('click', () => {
+        clearInterval(spInterval);
+        spInterval = null;
+        spRunning = false;
+        stopRecording();
+        document.getElementById('speakingStartBtn').disabled = false;
+        document.getElementById('speakingPauseBtn').disabled = true;
+        updateSpeakingUI();
+      });
+
+      document.getElementById('speakingSkipBtn').addEventListener('click', () => {
+        if (!spRunning) {
+          if (spRoundIdx < 2) {
+            spRoundIdx++;
+            spIsBreak = false;
+            spRemain = spDurations[spRoundIdx];
+            updateSpeakingUI();
+          }
+          return;
+        }
+        advanceSpeakingPhase();
+      });
+
+      function resetSpeaking() {
+        clearInterval(spInterval);
+        spInterval = null;
+        spRunning = false;
+        spRoundIdx = 0;
+        spIsBreak = false;
+        spRemain = spDurations[0];
+        stopRecording();
+        document.getElementById('speakingStartBtn').disabled = false;
+        document.getElementById('speakingPauseBtn').disabled = true;
+        updateSpeakingUI();
+      }
+      document.getElementById('speakingResetBtn').addEventListener('click', resetSpeaking);
+
+      // Speaking memo auto-save & send to stock
+      const spMemoEl = document.getElementById('speakingMemoInput');
+      spMemoEl.value = state.speakingMemo || '';
+      spMemoEl.addEventListener('input', () => {
+        state.speakingMemo = spMemoEl.value;
+        saveState();
+      });
+
+      document.getElementById('sendSpeakingMemoBtn').addEventListener('click', () => {
+        const text = spMemoEl.value.trim();
+        if (!text) {
+          showToast('先にメモを入力してください');
+          return;
+        }
+        switchTab('stock');
+        document.getElementById('stockSource').value = '水_4/3/2';
+        document.getElementById('stockJa').value = text;
+        document.getElementById('stockEn').focus();
+        showToast('メモを「表現ストック」フォームにセットしました');
+      });
+
+      // ============================================================
+      // 7. Tab 3: Shadowing Player
+      // ============================================================
+      const shadowAudio = document.getElementById('shadowAudio');
+      const shadowVideo = document.getElementById('shadowVideo');
+      let activeMedia = shadowAudio;
+      let abStart = null;
+      let abEnd = null;
+      let abLoop = false;
+
+      function setMediaSpeed(rate) {
+        const r = Math.max(0.7, Math.min(1.6, Number(rate)));
+        [shadowAudio, shadowVideo].forEach(el => {
+          el.playbackRate = r;
+          el.preservesPitch = true;
+          el.mozPreservesPitch = true;
+          el.webkitPreservesPitch = true;
+        });
+        document.getElementById('speedValueLabel').textContent = `${r.toFixed(2)}x`;
+        document.getElementById('speedSlider').value = r;
+        document.querySelectorAll('.speed-pill').forEach(p => {
+          p.classList.toggle('active', Math.abs(Number(p.dataset.speed) - r) < 0.01);
+        });
+      }
+
+      document.getElementById('speedSlider').addEventListener('input', (e) => setMediaSpeed(e.target.value));
+      document.querySelectorAll('.speed-pill').forEach(btn => {
+        btn.addEventListener('click', () => setMediaSpeed(btn.dataset.speed));
+      });
+
+      document.getElementById('audioFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        document.getElementById('audioFileName').textContent = `選択中: ${file.name}`;
+        abStart = null; abEnd = null; abLoop = false; updateABUI();
+
+        if (file.type.startsWith('video/')) {
+          shadowAudio.pause();
+          activeMedia = shadowVideo;
+          shadowVideo.src = url;
+          shadowVideo.classList.remove('hidden');
+        } else {
+          shadowVideo.pause();
+          shadowVideo.classList.add('hidden');
+          activeMedia = shadowAudio;
+          shadowAudio.src = url;
+        }
+        setMediaSpeed(document.getElementById('speedSlider').value);
+        bindMediaEvents(activeMedia);
+      });
+
+      function updateABUI() {
+        const status = document.getElementById('abStatusText');
+        const btn = document.getElementById('toggleABBtn');
+        const hl = document.getElementById('abHighlight');
+        if (abStart !== null && abEnd !== null && abEnd > abStart) {
+          status.textContent = `A-B区間: ${formatSec(abStart)} 〜 ${formatSec(abEnd)}`;
+          const dur = activeMedia.duration || 1;
+          hl.style.left = `${(abStart / dur) * 100}%`;
+          hl.style.width = `${((abEnd - abStart) / dur) * 100}%`;
+          hl.classList.remove('hidden');
+        } else if (abStart !== null) {
+          status.textContent = `A地点: ${formatSec(abStart)}（B未設定）`;
+          hl.classList.add('hidden');
+        } else {
+          status.textContent = 'A-B区間: 未設定';
+          hl.classList.add('hidden');
+        }
+        btn.textContent = `🔁 リピート: ${abLoop ? 'ON' : 'OFF'}`;
+      }
+
+      function bindMediaEvents(el) {
+        el.ontimeupdate = () => {
+          const cur = el.currentTime || 0;
+          const dur = el.duration || 0;
+          document.getElementById('currentTimeText').textContent = formatSec(cur);
+          document.getElementById('durationTimeText').textContent = formatSec(dur);
+          if (dur > 0) {
+            document.getElementById('timelineSlider').value = (cur / dur) * 100;
+          }
+          if (abLoop && abStart !== null && abEnd !== null && cur >= abEnd) {
+            el.currentTime = abStart;
+          }
+        };
+        el.onplay = () => document.getElementById('playPauseBtn').textContent = '⏸ 一時停止';
+        el.onpause = () => document.getElementById('playPauseBtn').textContent = '▶ 再生';
+      }
+      bindMediaEvents(shadowAudio);
+
+      document.getElementById('timelineSlider').addEventListener('input', (e) => {
+        if (activeMedia.duration) {
+          activeMedia.currentTime = (Number(e.target.value) / 100) * activeMedia.duration;
+        }
+      });
+
+      document.getElementById('playPauseBtn').addEventListener('click', () => {
+        if (!activeMedia.src) {
+          showToast('先に音声・動画ファイルを選択してください');
+          return;
+        }
+        if (activeMedia.paused) activeMedia.play();
+        else activeMedia.pause();
+      });
+
+      document.getElementById('jumpBackBtn').addEventListener('click', () => {
+        if (activeMedia.src) activeMedia.currentTime = Math.max(0, activeMedia.currentTime - 5);
+      });
+      document.getElementById('jumpFwdBtn').addEventListener('click', () => {
+        if (activeMedia.src) activeMedia.currentTime = Math.min(activeMedia.duration || 0, activeMedia.currentTime + 5);
+      });
+
+      document.getElementById('setABtn').addEventListener('click', () => {
+        if (!activeMedia.src) return;
+        abStart = activeMedia.currentTime;
+        if (abEnd !== null && abEnd <= abStart) abEnd = null;
+        updateABUI();
+        showToast(`A地点を ${formatSec(abStart)} に設定`);
+      });
+
+      document.getElementById('setBBtn').addEventListener('click', () => {
+        if (!activeMedia.src) return;
+        if (abStart === null) abStart = 0;
+        if (activeMedia.currentTime > abStart) {
+          abEnd = activeMedia.currentTime;
+          abLoop = true;
+          updateABUI();
+          showToast(`B地点を ${formatSec(abEnd)} に設定（リピートON）`);
+        } else {
+          showToast('B地点はA地点より後ろにしてください');
+        }
+      });
+
+      document.getElementById('toggleABBtn').addEventListener('click', () => {
+        abLoop = !abLoop;
+        updateABUI();
+      });
+      document.getElementById('clearABBtn').addEventListener('click', () => {
+        abStart = null; abEnd = null; abLoop = false;
+        updateABUI();
+      });
+
+      // Keyboard shortcuts for shadowing tab
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('tab-shadowing').classList.contains('active')) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          document.getElementById('playPauseBtn').click();
+        } else if (e.key === '[') {
+          document.getElementById('setABtn').click();
+        } else if (e.key === ']') {
+          document.getElementById('setBBtn').click();
+        } else if (e.key === 'ArrowLeft') {
+          document.getElementById('jumpBackBtn').click();
+        } else if (e.key === 'ArrowRight') {
+          document.getElementById('jumpFwdBtn').click();
+        }
+      });
+
+      // Sample drills via Web Speech API
+      function renderSampleDrills() {
+        const el = document.getElementById('sampleDrillsList');
+        el.innerHTML = SAMPLE_DRILLS.map((d, i) => `
+          <div class="round-card" style="text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-weight: 700; font-size: 13.5px; margin-bottom: 6px;">${escapeHtml(d.title)}</div>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">${escapeHtml(d.text)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-teal" data-speak-idx="${i}">🔊 読み上げ</button>
+          </div>
+        `).join('');
+
+        el.querySelectorAll('[data-speak-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!('speechSynthesis' in window)) {
+              showToast('このブラウザは音声読み上げに対応していません');
+              return;
+            }
+            window.speechSynthesis.cancel();
+            const drill = SAMPLE_DRILLS[Number(btn.dataset.speakIdx)];
+            const u = new SpeechSynthesisUtterance(drill.text);
+            u.lang = 'en-US';
+            u.rate = Number(document.getElementById('speedSlider').value) || 1;
+            window.speechSynthesis.speak(u);
+          });
+        });
+      }
+      document.getElementById('stopSpeechBtn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+
+      const shNotesEl = document.getElementById('shadowNotesInput');
+      shNotesEl.value = state.shadowNotes || '';
+      shNotesEl.addEventListener('input', () => {
+        state.shadowNotes = shNotesEl.value;
+        saveState();
+      });
+
+      document.getElementById('sendShadowNoteBtn').addEventListener('click', () => {
+        const text = shNotesEl.value.trim();
+        if (!text) {
+          showToast('先にメモを入力してください');
+          return;
+        }
+        switchTab('stock');
+        document.getElementById('stockSource').value = '土_多読多聴';
+        document.getElementById('stockJa').value = text;
+        document.getElementById('stockEn').focus();
+      });
+
+      // ============================================================
+      // 8. Tab 4: Stock Expressions Tracker
+      // ============================================================
+      function statusBadgeClass(st) {
+        if (st === '定着') return 'badge-emerald';
+        if (st === '復習中') return 'badge-amber';
+        return 'badge-slate';
+      }
+
+      function renderStockList() {
+        const q = document.getElementById('stockSearchInput').value.trim().toLowerCase();
+        const fTag = document.getElementById('filterTagSelect').value;
+        const fStatus = document.getElementById('filterStatusSelect').value;
+        const fSource = document.getElementById('filterSourceSelect').value;
+
+        const filtered = state.stock.filter(item => {
+          if (fTag !== 'ALL' && item.tag !== fTag) return false;
+          if (fStatus !== 'ALL' && item.status !== fStatus) return false;
+          if (fSource !== 'ALL' && item.source !== fSource) return false;
+          if (q) {
+            const hay = `${item.ja} ${item.en} ${item.original} ${item.example} ${item.tag} ${item.source}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('stockCountText').textContent = `表示中: ${filtered.length}件 / 全${state.stock.length}件`;
+        const listEl = document.getElementById('stockList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="alert-box alert-teal" style="margin:0;">該当する表現はありません。</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(item => `
+          <div class="stock-item">
+            <div class="stock-item-top">
+              <div class="flex-row">
+                <span class="badge badge-indigo">${escapeHtml(item.tag)}</span>
+                <span class="badge badge-slate">${escapeHtml(item.source)}</span>
+                <span class="badge ${statusBadgeClass(item.status)}">${escapeHtml(item.status)}</span>
+              </div>
+              <div style="font-size: 11.5px; color: var(--text-soft);">登録: ${escapeHtml(item.date)} ／ 復習: ${item.reviews || 0}回</div>
+            </div>
+            <div class="stock-ja">${escapeHtml(item.ja)}</div>
+            <div class="stock-en">${escapeHtml(item.en)}</div>
+            ${item.original ? `<div class="stock-sub">元の表現: ${escapeHtml(item.original)}</div>` : ''}
+            ${item.example ? `<div class="stock-sub">例文: ${escapeHtml(item.example)}</div>` : ''}
+            <div class="flex-between mt-3">
+              <div class="flex-row">
+                <button type="button" class="btn btn-sm btn-teal" data-review-id="${item.id}">復習 +1</button>
+                <select class="btn-sm" style="width: auto;" data-status-id="${item.id}">
+                  <option value="未着手" ${item.status === '未着手' ? 'selected' : ''}>未着手</option>
+                  <option value="復習中" ${item.status === '復習中' ? 'selected' : ''}>復習中</option>
+                  <option value="定着" ${item.status === '定着' ? 'selected' : ''}>定着</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-sm btn-rose" data-del-id="${item.id}">削除</button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-review-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.stock.find(x => x.id === btn.dataset.reviewId);
+            if (!target) return;
+            target.reviews = (target.reviews || 0) + 1;
+            target.lastReviewed = getTodayStr();
+            if (target.status === '未着手') target.status = '復習中';
+            saveState();
+            renderStockList();
+            showToast('復習回数を +1 しました');
+          });
+        });
+
+        listEl.querySelectorAll('[data-status-id]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const target = state.stock.find(x => x.id === sel.dataset.statusId);
+            if (!target) return;
+            target.status = sel.value;
+            saveState();
+            renderStockList();
+          });
+        });
+
+        listEl.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.stock = state.stock.filter(x => x.id !== btn.dataset.delId);
+            saveState();
+            renderStockList();
+            showToast('削除しました');
+          });
+        });
+      }
+
+      document.getElementById('addStockForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ja = document.getElementById('stockJa').value.trim();
+        const en = document.getElementById('stockEn').value.trim();
+        if (!ja || !en) return;
+        state.stock.unshift({
+          id: `exp-${Date.now()}`,
+          date: getTodayStr(),
+          source: document.getElementById('stockSource').value,
+          tag: document.getElementById('stockTag').value,
+          ja,
+          original: document.getElementById('stockOriginal').value.trim(),
+          en,
+          example: document.getElementById('stockExample').value.trim(),
+          reviews: 0,
+          lastReviewed: '',
+          status: document.getElementById('stockStatus').value
+        });
+        saveState();
+        e.target.reset();
+        renderStockList();
+        showToast('表現ストックに追加しました！');
+      });
+
+      ['stockSearchInput', 'filterTagSelect', 'filterStatusSelect', 'filterSourceSelect'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderStockList);
+        document.getElementById(id).addEventListener('change', renderStockList);
+      });
+
+      // Export CSV (UTF-8 BOM)
+      const SHEET_HEADERS = ['登録日', '曜日・出典', '場面タグ', '言いたかった日本語', '自分の元の英語', '自然な英語表現', '応用・例文', '復習回数', '最終復習日', '定着度'];
+
+      function csvEscape(v) {
+        const s = String(v ?? '');
+        if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+        return s;
+      }
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [SHEET_HEADERS.join(',')];
+        state.stock.forEach(item => {
+          rows.push([
+            item.date, item.source, item.tag, item.ja, item.original,
+            item.en, item.example, item.reviews || 0, item.lastReviewed || '', item.status
+          ].map(csvEscape).join(','));
+        });
+        const bom = '\uFEFF';
+        const blob = new Blob([bom + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `english_stock_${getTodayStr()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Google Sheets用CSVをダウンロードしました');
+      });
+
+      document.getElementById('copyLatestTsvBtn').addEventListener('click', () => {
+        const latest = state.stock.slice(0, 10);
+        const lines = latest.map(item => [
+          item.date, item.source, item.tag, item.ja, item.original,
+          item.en, item.example, item.reviews || 0, item.lastReviewed || '', item.status
+        ].map(x => String(x ?? '').replace(/\t|\r|\n/g, ' ')).join('\t'));
+        copyText(lines.join('\n'), `最新${latest.length}件をTSVコピーしました（Sheetsに直接貼付可）`);
+      });
+
+      // Import Modal (TSV or Markdown Table)
+      const importModal = document.getElementById('importModal');
+      const closeModal = () => importModal.classList.remove('open');
+      document.getElementById('openImportModalBtn').addEventListener('click', () => importModal.classList.add('open'));
+      document.getElementById('closeImportModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelImportBtn').addEventListener('click', closeModal);
+
+      document.getElementById('executeImportBtn').addEventListener('click', () => {
+        const raw = document.getElementById('importTextarea').value.trim();
+        if (!raw) return;
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+
+        lines.forEach((line, idx) => {
+          // Skip markdown separator line |---|---|
+          if (/^\|[\s\-:|]+\|$/.test(line)) return;
+          let cols = [];
+          if (line.includes('|')) {
+            cols = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+          } else {
+            cols = line.split('\t').map(c => c.trim());
+          }
+          // Skip header row
+          if (cols.some(c => c === '言いたかった日本語' || c === '自然な英語表現')) return;
+          if (cols.length < 4) return;
+
+          if (cols.length >= 6) {
+            state.stock.unshift({
+              id: `imp-${Date.now()}-${idx}`,
+              date: cols[0] || getTodayStr(),
+              source: cols[1] || 'その他',
+              tag: cols[2] || 'その他',
+              ja: cols[3] || '',
+              original: cols[4] || '',
+              en: cols[5] || '',
+              example: cols[6] || '',
+              reviews: Number(cols[7]) || 0,
+              lastReviewed: cols[8] || '',
+              status: ['未着手', '復習中', '定着'].includes(cols[9]) ? cols[9] : '未着手'
+            });
+            added++;
+          }
+        });
+
+        saveState();
+        renderStockList();
+        document.getElementById('importTextarea').value = '';
+        closeModal();
+        showToast(`${added}件の表現をインポートしました`);
+      });
+
+      // ============================================================
+      // 9. Tab 5: Weekly Review
+      // ============================================================
+      function renderReview() {
+        const wk = getWeekKey();
+        ensureWeekData(wk);
+        const weekLog = state.weekLogs[wk];
+        const rState = state.reviewState[wk];
+
+        let daysDone = 0, totalMin = 0, busyCount = 0;
+        DAYS_ORDER.forEach(d => {
+          const entry = weekLog[d];
+          if (entry && entry.completed) {
+            daysDone++;
+            totalMin += Number(entry.minutes || 0);
+            if (entry.mode === '15') busyCount++;
+          }
+        });
+
+        const pendingCount = state.stock.filter(s => s.status !== '定着').length;
+        const masteredCount = state.stock.filter(s => s.status === '定着').length;
+
+        document.getElementById('metricDays').textContent = `${daysDone}/7`;
+        document.getElementById('metricMinutes').textContent = totalMin;
+        document.getElementById('metricBusyCount').textContent = busyCount;
+        document.getElementById('metricPending').textContent = pendingCount;
+        document.getElementById('metricMastered').textContent = masteredCount;
+
+        const cl = document.getElementById('reviewChecklist');
+        cl.innerHTML = REVIEW_CHECKLIST_ITEMS.map((text, idx) => {
+          const checked = !!rState.checks[idx];
+          return `
+            <div class="task-item ${checked ? 'done' : ''}">
+              <input type="checkbox" class="task-checkbox" data-rev-idx="${idx}" ${checked ? 'checked' : ''} />
+              <div class="task-body">
+                <div class="task-title" style="margin:0;">${escapeHtml(text)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        cl.querySelectorAll('[data-rev-idx]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            rState.checks[cb.dataset.revIdx] = cb.checked;
+            saveState();
+            renderReview();
+          });
+        });
+
+        const fillerEl = document.getElementById('reviewFillerInput');
+        const nextThemeEl = document.getElementById('reviewNextThemeInput');
+        fillerEl.value = rState.filler || '';
+        nextThemeEl.value = rState.nextTheme || '';
+      }
+
+      document.getElementById('reviewFillerInput').addEventListener('input', (e) => {
+        const wk = getWeekKey(); ensureWeekData(wk);
+        state.reviewState[wk].filler = e.target.value;
+        saveState();
+      });
+      document.getElementById('reviewNextThemeInput').addEventListener('input', (e) => {
+        const wk = getWeekKey(); ensureWeekData(wk);
+        state.reviewState[wk].nextTheme = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('copyWeeklyTsvBtn').addEventListener('click', () => {
+        const wk = getWeekKey(); ensureWeekData(wk);
+        const r = state.reviewState[wk];
+        const days = document.getElementById('metricDays').textContent;
+        const mins = document.getElementById('metricMinutes').textContent;
+        const busy = document.getElementById('metricBusyCount').textContent;
+        const pending = document.getElementById('metricPending').textContent;
+        const mastered = document.getElementById('metricMastered').textContent;
+        const line = [wk, days, `${mins}分`, `15分版:${busy}回`, `未着手・復習中:${pending}`, `定着:${mastered}`, (r.filler || '').replace(/\n/g, ' '), (r.nextTheme || '').replace(/\n/g, ' ')].join('\t');
+        copyText(line, '週次ログを1行TSVでコピーしました');
+      });
+
+      document.getElementById('copyWeeklyPromptBtn').addEventListener('click', () => {
+        const wk = getWeekKey(); ensureWeekData(wk);
+        const r = state.reviewState[wk];
+        const prompt = `【週次英語学習レビュー依頼（${wk}〜）】\n` +
+          `・完了日数: ${document.getElementById('metricDays').textContent}\n` +
+          `・学習時間: ${document.getElementById('metricMinutes').textContent}分（15分版: ${document.getElementById('metricBusyCount').textContent}回）\n` +
+          `・表現ストック: 未着手/復習中 ${document.getElementById('metricPending').textContent}件 / 定着 ${document.getElementById('metricMastered').textContent}件\n` +
+          `・今週のフィラー・詰まり傾向: ${r.filler || '（未記入）'}\n` +
+          `・翌週の議論テーマ: ${r.nextTheme || '（未記入）'}\n\n` +
+          `上記をもとに、①今週の良かった点、②翌週の重点改善ポイント、③来週の月曜に仕込むべき英語フレーズ3選を提案してください。`;
+        copyText(prompt, '週次レビュー依頼プロンプトをコピーしました');
+      });
+
+      // ============================================================
+      // 10. Boot
+      // ============================================================
+      loadState();
+      renderTodayTab();
+      initSpeakingTopics();
+      renderRoundStrip();
+      updateSpeakingUI();
+      renderSampleDrills();
+      renderStockList();
+      renderReview();
+    })();
+  </script>
+</body>
+</html>
